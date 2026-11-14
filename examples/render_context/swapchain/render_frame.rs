@@ -125,6 +125,7 @@ impl Swapchain {
                         0,
                         VulkanPipelineStageFlag::ColorAttachmentOutput,
                         0,
+                        None,
                     )],
                     &[VulkanCommandBufferSubmitInfo::new(&command_buffer, 0)],
                     &[VulkanSemaphoreSubmitInfo::new(
@@ -132,6 +133,7 @@ impl Swapchain {
                         0,
                         VulkanPipelineStageFlag::ColorAttachmentOutput,
                         0,
+                        None,
                     )],
                 )],
                 Some(&mut frame.draw_fence),

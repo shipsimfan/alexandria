@@ -1,6 +1,6 @@
 use crate::{
     Id,
-    input::{KeyCode, KeyMod},
+    input::{KeyCode, KeyMod, MouseButton},
     math::{Rational, Recti, Vector2i, Vector2u},
     window::{Display, DisplayOrientation, Window},
 };
@@ -218,6 +218,55 @@ pub enum EventKind<UserEvent: 'static + Send> {
 
         /// The raw scan code of the key that was released
         scan_code: u32,
+    },
+
+    /**
+     *** MOUSE EVENTS ***
+     **/
+
+    /// The mouse was moved
+    MouseMove {
+        /// The ID of the [`Window`] that received the key event, if any
+        window_id: Option<Id<Window<UserEvent>>>,
+
+        /// The new position of the mouse cursor within the window
+        position: Vector2i,
+    },
+
+    /// A mouse button was pressed
+    MouseButtonDown {
+        /// The ID of the [`Window`] that received the key event, if any
+        window_id: Option<Id<Window<UserEvent>>>,
+
+        /// The position of the mouse cursor within the window
+        position: Vector2i,
+
+        /// The mouse button that was pressed
+        button: MouseButton,
+    },
+
+    /// A mouse button was released
+    MouseButtonUp {
+        /// The ID of the [`Window`] that received the key event, if any
+        window_id: Option<Id<Window<UserEvent>>>,
+
+        /// The position of the mouse cursor within the window
+        position: Vector2i,
+
+        /// The mouse button that was released
+        button: MouseButton,
+    },
+
+    /// The mouse wheel was scrolled
+    MouseWheel {
+        /// The ID of the [`Window`] that received the key event, if any
+        window_id: Option<Id<Window<UserEvent>>>,
+
+        /// The position of the mouse cursor within the window
+        position: Vector2i,
+
+        /// The amount the mouse wheel was scrolled
+        delta: i32,
     },
 
     /**

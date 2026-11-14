@@ -1,13 +1,16 @@
 use crate::{
     EventKind,
-    input::KeyCode,
+    input::{KeyCode, MouseButton},
     math::{Recti, Vector2},
     window::{StandardWndProc, WindowProc},
 };
+use dioptra::Vector2i;
 use win32::{
     HWND, IsIconic, LPARAM, MINMAXINFO, SIZE_MAXIMIZED, SIZE_MINIMIZED, UINT, WM_CLOSE,
     WM_DPICHANGED, WM_ENTERSIZEMOVE, WM_EXITSIZEMOVE, WM_GETMINMAXINFO, WM_KEYDOWN, WM_KEYUP,
-    WM_KILLFOCUS, WM_MOVE, WM_SETFOCUS, WM_SHOWWINDOW, WM_SIZE, WM_SYSKEYDOWN, WM_SYSKEYUP, WPARAM,
+    WM_KILLFOCUS, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEMOVE,
+    WM_MOUSEWHEEL, WM_MOVE, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETFOCUS, WM_SHOWWINDOW, WM_SIZE,
+    WM_SYSKEYDOWN, WM_SYSKEYUP, WM_XBUTTONDOWN, WM_XBUTTONUP, WPARAM,
 };
 
 impl<UserEvent: 'static + Send> WindowProc for StandardWndProc<UserEvent> {
@@ -187,11 +190,110 @@ impl<UserEvent: 'static + Send> WindowProc for StandardWndProc<UserEvent> {
                 });
             }
 
+            WM_MOUSEMOVE => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseMove {
+                    window_id: Some(id),
+                    position,
+                });
+            }
+
+            WM_LBUTTONDOWN => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseButtonDown {
+                    window_id: Some(id),
+                    button: MouseButton::Left,
+                    position,
+                });
+            }
+            WM_MBUTTONDOWN => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseButtonDown {
+                    window_id: Some(id),
+                    button: MouseButton::Middle,
+                    position,
+                });
+            }
+            WM_RBUTTONDOWN => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseButtonDown {
+                    window_id: Some(id),
+                    button: MouseButton::Right,
+                    position,
+                });
+            }
+            WM_XBUTTONDOWN => {
+                let position = position_from_lparam(l_param);
+                let button = if (w_param >> 16) & 0xFFFF == 1 {
+                    MouseButton::Other(4)
+                } else {
+                    MouseButton::Other(5)
+                };
+                this.result = this.event_queue.push(EventKind::MouseButtonDown {
+                    window_id: Some(id),
+                    button,
+                    position,
+                });
+            }
+
+            WM_LBUTTONUP => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseButtonUp {
+                    window_id: Some(id),
+                    button: MouseButton::Left,
+                    position,
+                });
+            }
+            WM_MBUTTONUP => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseButtonUp {
+                    window_id: Some(id),
+                    button: MouseButton::Middle,
+                    position,
+                });
+            }
+            WM_RBUTTONUP => {
+                let position = position_from_lparam(l_param);
+                this.result = this.event_queue.push(EventKind::MouseButtonUp {
+                    window_id: Some(id),
+                    button: MouseButton::Right,
+                    position,
+                });
+            }
+            WM_XBUTTONUP => {
+                let position = position_from_lparam(l_param);
+                let button = if (w_param >> 16) & 0xFFFF == 1 {
+                    MouseButton::Other(4)
+                } else {
+                    MouseButton::Other(5)
+                };
+                this.result = this.event_queue.push(EventKind::MouseButtonUp {
+                    window_id: Some(id),
+                    button,
+                    position,
+                });
+            }
+
+            WM_MOUSEWHEEL => {
+                let position = position_from_lparam(l_param);
+                let delta = ((w_param >> 16) & 0xFFFF) as i16 as i32;
+                this.result = this.event_queue.push(EventKind::MouseWheel {
+                    window_id: Some(id),
+                    position,
+                    delta,
+                });
+            }
+
             _ => return false,
         }
 
         true
     }
+}
+
+/// Get the position from a Windows WM_MOUSE* LPARAM
+fn position_from_lparam(l_param: LPARAM) -> Vector2i {
+    Vector2i::new((l_param & 0xFFFF) as i32, ((l_param >> 16) & 0xFFFF) as i32)
 }
 
 /// Get the scancode from a Windows WM_KEY* LPARAM

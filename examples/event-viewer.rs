@@ -76,6 +76,10 @@ fn main() {
             running &= handle_event(&event, &context, &mut should_recreate_swapchain);
         }
 
+        if !running {
+            break;
+        }
+
         // Recreate the swapchain when appropriate
         if should_recreate_swapchain && !window.as_ref().unwrap().is_minimized() {
             should_recreate_swapchain = false;
@@ -247,6 +251,63 @@ fn handle_event(
                 None => print!("None"),
             }
             println!(", scan code: {})", scan_code);
+        }
+
+        alexandria::EventKind::MouseMove {
+            window_id,
+            position,
+        } => {
+            print!("[MOUSE MOVE] {}x{} (window: ", position.x, position.y);
+            match window_id {
+                Some(id) => print!("{}", id),
+                None => print!("None"),
+            }
+            println!(")");
+        }
+        alexandria::EventKind::MouseButtonDown {
+            window_id,
+            position,
+            button,
+        } => {
+            print!(
+                "[MOUSE BUTTON DOWN] {} at {}x{} (window: ",
+                button, position.x, position.y
+            );
+            match window_id {
+                Some(id) => print!("{}", id),
+                None => print!("None"),
+            }
+            println!(")");
+        }
+        alexandria::EventKind::MouseButtonUp {
+            window_id,
+            position,
+            button,
+        } => {
+            print!(
+                "[MOUSE BUTTON UP] {} at {}x{} (window: ",
+                button, position.x, position.y
+            );
+            match window_id {
+                Some(id) => print!("{}", id),
+                None => print!("None"),
+            }
+            println!(")");
+        }
+        alexandria::EventKind::MouseWheel {
+            window_id,
+            position,
+            delta,
+        } => {
+            print!(
+                "[MOUSE WHEEL] {} at {}x{} (window: ",
+                delta, position.x, position.y
+            );
+            match window_id {
+                Some(id) => print!("{}", id),
+                None => print!("None"),
+            }
+            println!(")");
         }
 
         alexandria::EventKind::User(_) => println!("[USER]"),
