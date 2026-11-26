@@ -11,7 +11,7 @@ pub use heap::*;
 pub use r#type::*;
 
 /// Information describing the memory properties of a Vulkan adapter
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct VulkanAdapterMemoryProperties {
     /// The raw Vulkan adapter memory properties
     inner: VkPhysicalDeviceMemoryProperties,
