@@ -13,6 +13,7 @@ mod cmd_bind_pipeline;
 mod cmd_bind_vertex_buffer;
 mod cmd_blit_image;
 mod cmd_copy_buffer;
+mod cmd_copy_buffer_to_image;
 mod cmd_draw;
 mod cmd_draw_indexed;
 mod cmd_end_rendering;
@@ -32,6 +33,7 @@ pub use begin::*;
 pub use cmd_begin_rendering::*;
 pub use cmd_blit_image::*;
 pub use cmd_copy_buffer::*;
+pub use cmd_copy_buffer_to_image::*;
 pub use cmd_pipeline_barrier2::*;
 pub use debug_utils_label::*;
 

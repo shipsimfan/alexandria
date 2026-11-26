@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "alexandria"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "alexandria-macros",
  "data-format",
@@ -20,7 +20,7 @@ dependencies = [
 
 [[package]]
 name = "alexandria-macros"
-version = "0.21.1"
+version = "0.22.0"
 dependencies = [
  "proc-macro-util",
 ]
@@ -40,8 +40,8 @@ source = "git+https://github.com/shipsimfan/lib-data-structures#ce0122c3869d1def
 
 [[package]]
 name = "dioptra"
-version = "1.1.2"
-source = "git+https://github.com/shipsimfan/lib-dioptra#a094a64268dd96f9202a0a570a830e3dc845d413"
+version = "1.2.0"
+source = "git+https://github.com/shipsimfan/lib-dioptra#af3eb1e222b77fe22a4abead2d262d6d4a16269d"
 dependencies = [
  "data-format",
  "vulkan",
@@ -94,8 +94,8 @@ dependencies = [
 
 [[package]]
 name = "vulkan"
-version = "0.13.0"
-source = "git+https://github.com/shipsimfan/lib-vulkan#451c4022d41d418c92431502d355b21b17fbeace"
+version = "0.14.0"
+source = "git+https://github.com/shipsimfan/lib-vulkan#ed77577771e202d74d417db7c3123576e090d035"
 dependencies = [
  "wayland",
  "win32",

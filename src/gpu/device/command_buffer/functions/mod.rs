@@ -2,9 +2,9 @@ use crate::FunctionSymbol;
 use vulkan::{
     VkAllocateCommandBuffers, VkBeginCommandBuffer, VkCmdBeginRendering, VkCmdBindDescriptorSets,
     VkCmdBindIndexBuffer, VkCmdBindPipeline, VkCmdBindVertexBuffers, VkCmdBlitImage,
-    VkCmdCopyBuffer, VkCmdDraw, VkCmdDrawIndexed, VkCmdEndRendering, VkCmdExecuteCommands,
-    VkCmdPipelineBarrier2, VkCmdPushConstants, VkCmdSetScissor, VkCmdSetViewport,
-    VkEndCommandBuffer, VkFreeCommandBuffers,
+    VkCmdCopyBuffer, VkCmdCopyBufferToImage, VkCmdDraw, VkCmdDrawIndexed, VkCmdEndRendering,
+    VkCmdExecuteCommands, VkCmdPipelineBarrier2, VkCmdPushConstants, VkCmdSetScissor,
+    VkCmdSetViewport, VkEndCommandBuffer, VkFreeCommandBuffers,
 };
 
 mod debug_utils;
@@ -54,6 +54,9 @@ pub(in crate::gpu::device) struct VulkanCommandBufferFunctions {
 
     /// The function to copy data from one buffer to another in a command buffer
     pub cmd_copy_buffer: FunctionSymbol<VkCmdCopyBuffer>,
+
+    /// The function to copy data from a buffer to an image in a command buffer
+    pub cmd_copy_buffer_to_image: FunctionSymbol<VkCmdCopyBufferToImage>,
 
     /// The function to bind an index buffer to a command buffer
     pub cmd_bind_index_buffer: FunctionSymbol<VkCmdBindIndexBuffer>,
