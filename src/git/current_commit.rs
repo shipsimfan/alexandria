@@ -13,7 +13,7 @@ pub fn current_commit_hash() -> Option<String> {
     let ref_path = git_repo.join(r#ref);
     if ref_path.exists() {
         return Some(
-            std::fs::read_to_string(git_repo.join(ref_path))
+            std::fs::read_to_string(ref_path)
                 .expect("cannot read branch ref")
                 .trim()
                 .to_string(),
