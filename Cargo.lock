@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "alexandria"
-version = "0.22.2"
+version = "0.23.0"
 dependencies = [
  "alexandria-macros",
  "data-format",
@@ -20,7 +20,7 @@ dependencies = [
 
 [[package]]
 name = "alexandria-macros"
-version = "0.22.2"
+version = "0.23.0"
 dependencies = [
  "proc-macro-util",
 ]
@@ -94,8 +94,8 @@ dependencies = [
 
 [[package]]
 name = "vulkan"
-version = "0.14.0"
-source = "git+https://github.com/shipsimfan/lib-vulkan#ed77577771e202d74d417db7c3123576e090d035"
+version = "0.15.0"
+source = "git+https://github.com/shipsimfan/lib-vulkan#86644cd721c887d82e829e3727d2c1bb1fca9b1b"
 dependencies = [
  "wayland",
  "win32",

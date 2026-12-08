@@ -8,6 +8,7 @@ mod drop;
 mod get;
 mod nameable;
 mod new;
+mod get_counter_value;
 
 pub use r#type::*;
 

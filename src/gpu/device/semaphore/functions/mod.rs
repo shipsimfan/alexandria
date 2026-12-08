@@ -1,5 +1,5 @@
 use crate::FunctionSymbol;
-use vulkan::{VkCreateSemaphore, VkDestroySemaphore};
+use vulkan::{VkCreateSemaphore, VkDestroySemaphore, VkGetSemaphoreCounterValue};
 
 mod load;
 
@@ -10,4 +10,7 @@ pub(in crate::gpu::device) struct VulkanSemaphoreFunctions {
 
     /// The function to destroy a semaphore
     pub destroy_semaphore: FunctionSymbol<VkDestroySemaphore>,
+
+    /// The function to get the current counter value of a semaphore
+    pub get_semaphore_counter_value: FunctionSymbol<VkGetSemaphoreCounterValue>,
 }
